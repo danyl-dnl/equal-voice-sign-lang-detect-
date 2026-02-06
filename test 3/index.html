@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BridgeSign</title>
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #0b1220;
+      --muted: #5b6476;
+      --border: #e9edf5;
+      --card: #ffffff;
+      --shadow: 0 12px 40px rgba(16, 24, 40, 0.08);
+      --shadow2: 0 8px 18px rgba(16, 24, 40, 0.06);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 16px 40px;
+    }
+
+    .header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+      box-shadow: var(--shadow2);
+      position: sticky;
+      top: 12px;
+      z-index: 5;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 230px;
+    }
+    .logo{
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, #111 0%, #2b2f36 45%, #111 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      user-select:none;
+    }
+    .brand h1{
+      margin:0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .brand p{
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .controls{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform 0.06s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 26px rgba(16,24,40,0.05);
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn.primary{
+      background:#0b1220;
+      color:#fff;
+      border-color:#0b1220;
+    }
+    .btn:disabled{
+      opacity:0.55;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    .pill{
+      border: 1px solid var(--border);
+      background:#fff;
+      color: var(--muted);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(16,24,40,0.05);
+      user-select:none;
+    }
+
+    .grid{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .card{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .cardTitle{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cardTitle h2{
+      margin:0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .small{
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 2px 0 0;
+      line-height: 1.4;
+    }
+
+    .camBox{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: #fafbff;
+      border: 1px dashed #dbe3f5;
+      border-radius: 16px;
+      min-height: 340px;
+      overflow:hidden;
+    }
+    .camBox canvas{
+      width: 100%;
+      height: auto;
+      max-width: 560px;
+      border-radius: 14px;
+    }
+
+    .resultTop{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .toggle{
+      display:flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background:#fff;
+      box-shadow: 0 10px 26px rgba(16,24,40,0.05);
+    }
+    .toggle button{
+      border: 0;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor:pointer;
+      color: var(--muted);
+    }
+    .toggle button.active{
+      background:#0b1220;
+      color:#fff;
+    }
+
+    .big{
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      margin: 6px 0 0;
+      line-height: 1.05;
+      word-break: break-word;
+    }
+
+    .phrase{
+      margin-top: 8px;
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .barWrap{ margin-top: 12px; }
+    .barLabel{
+      display:flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .bar{
+      height: 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      overflow:hidden;
+      border: 1px solid var(--border);
+    }
+    .bar > div{
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0b1220 0%, #3b82f6 100%);
+      border-radius: 999px;
+      transition: width 0.15s ease;
+    }
+
+    .status{
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fbfcff;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .history{
+      margin-top: 14px;
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip{
+      border: 1px solid var(--border);
+      background:#fff;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #111827;
+      box-shadow: 0 10px 26px rgba(16,24,40,0.04);
+    }
+
+    .overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 25, 0.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .overlay.show{ display:flex; }
+    .cardMode{
+      width: min(920px, 96vw);
+      background:#ffffff;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.22);
+      padding: 18px;
+    }
+    .cardModeTop{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cardModeTitle{
+      font-weight: 900;
+      font-size: 13px;
+      color: #0b1220;
+      opacity: 0.8;
+      letter-spacing: 0.2px;
+    }
+    .cardModeWord{
+      text-align:center;
+      font-size: clamp(48px, 8vw, 92px);
+      font-weight: 950;
+      margin: 10px 0 0;
+      letter-spacing: 1px;
+    }
+    .cardModePhrase{
+      text-align:center;
+      font-size: clamp(18px, 2.6vw, 28px);
+      color: #334155;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 880px){
+      .grid{ grid-template-columns: 1fr; }
+      .brand{ min-width: unset; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="header">
+      <div class="brand">
+        <div class="logo">BS</div>
+        <div>
+          <h1>BridgeSign</h1>
+          <p>Everyday dignity • Sign → Text Card</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="pill" id="envPill">Model: not loaded</div>
+        <button class="btn primary" id="startBtn">Start Camera</button>
+        <button class="btn" id="stopBtn" disabled>Stop</button>
+        <button class="btn" id="cardBtn" disabled>Card Mode</button>
+        <button class="btn" id="speakBtn" disabled>Speak</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="cardTitle">
+          <div>
+            <h2>Camera</h2>
+            <div class="small">Keep your hand inside the frame. Good lighting helps.</div>
+          </div>
+          <div class="pill" id="permPill">Camera: waiting</div>
+        </div>
+
+        <div class="camBox">
+          <div id="cameraArea"></div>
+        </div>
+
+        <div class="status" id="statusBox">Status: Ready. Click “Start Camera”.</div>
+      </div>
+
+      <div class="card">
+        <div class="cardTitle" style="margin-bottom: 10px;">
+          <div>
+            <h2>Detected Output</h2>
+            <div class="small">We show a stable result only when confidence is high.</div>
+          </div>
+        </div>
+
+        <div class="resultTop">
+          <div class="toggle">
+            <button id="langEN" class="active">EN</button>
+            <button id="langML">ML</button>
+          </div>
+          <div class="pill" id="confPill">Confidence: --%</div>
+        </div>
+
+        <div class="big" id="resultWord">Waiting…</div>
+        <div class="phrase" id="resultPhrase">Click “Start Camera” to begin.</div>
+
+        <div class="barWrap">
+          <div class="barLabel">
+            <span>Stability</span>
+            <span id="stableText">--</span>
+          </div>
+          <div class="bar"><div id="confBar"></div></div>
+        </div>
+
+        <div class="history" id="history"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="cardMode">
+      <div class="cardModeTop">
+        <div class="cardModeTitle">BridgeSign • Sign-to-Text Card</div>
+        <button class="btn" id="closeOverlayBtn">Close</button>
+      </div>
+      <div class="cardModeWord" id="cardWord">—</div>
+      <div class="cardModePhrase" id="cardPhrase">—</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
